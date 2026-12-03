@@ -1,0 +1,75 @@
+/* Grandchamp: vermelho da marca e prata neutra. */
+.titulo-l em{color:var(--acento-vivo)}
+main .rotulo{color:var(--acento-vivo)}
+main .rotulo::before{background:linear-gradient(90deg,var(--acento-vivo),rgba(var(--acento-rgb),.22));box-shadow:0 0 10px rgba(var(--acento-rgb),.3)}
+.hero .titulo-xl:not(.titulo--lavado) em{color:inherit;background:none;-webkit-text-fill-color:currentColor}
+.hero .titulo-xl.titulo--lavado em{color:var(--acento-vivo);-webkit-text-fill-color:currentColor}
+.hero__texto .rotulo.rotulo--lavado{color:var(--acento-vivo)}
+.servico__marca,.faixa__trilho span::after{background:var(--acento-vivo);box-shadow:0 0 7px rgba(var(--acento-rgb),.3)}
+
+.hero__specs > div:last-child dd{font-size:clamp(20px,2.5vw,34px)}
+
+/* Ajustes solicitados para a apresentaÃ§Ã£o mobile da Grandchamp. */
+.hero__feixe-mobile { display: none; }
+@media (max-width: 620px) {
+  #processo .processo__cena { display: none; }
+  #processo .processo__vinheta { opacity: .5; }
+  .hero__lavagem:not(.lavagem-concluida) .hero__varredura { display: none; }
+  .hero__feixe-mobile {
+    display: block; position: absolute; top: 0; left: 0; right: 0;
+    height: 2.5px; z-index: 3; opacity: 0; pointer-events: none;
+    background: linear-gradient(90deg, transparent, var(--acento-vivo) 30%, var(--texto) 50%, var(--acento-vivo) 70%, transparent);
+    box-shadow: 0 0 12px 2px rgba(var(--acento-rgb), .95), 0 0 30px 7px rgba(var(--acento-rgb), .55);
+    will-change: transform, opacity;
+  }
+  .hero__feixe-mobile::before {
+    content: ''; position: absolute; inset: auto 0 2px; height: 60px;
+    background: linear-gradient(0deg, rgba(var(--acento-rgb), .22), transparent);
+  }
+}
+@media (prefers-reduced-motion: reduce) { .hero__feixe-mobile { display: none; } }
+
+@media (max-width:620px) { .botao:not(.botao--linha), .menu .menu__orcamento { color:#FFFFFF; } }
+.botao:not(.botao--linha) { color:#FFFFFF; }
+.hero__lavagem .hero__varredura { background:linear-gradient(90deg,transparent,rgba(var(--acento-rgb),.55) 10%,var(--acento-vivo) 30%,var(--texto) 50%,var(--acento-vivo) 70%,transparent); }
+@media (max-width:620px) { .hero__specs > div:last-child dd { font-size:clamp(16px,4.4vw,18px); } }
+
+.pacote__selo,.menu .menu__orcamento,.servico--aberto .servico__alternar::after{color:#FFFFFF}
+
+/* Variação luminosa do mesmo vermelho para leitura sobre o fundo escuro. */
+:root{--acento-vivo:#FF3348}
+.botao:not(.botao--linha):not(.botao--ouro),.menu .menu__orcamento,.pacote__selo,.servico--aberto .servico__alternar::after{color:#FFFFFF}
+
+
+/* Logo 20% maior no cabecalho mobile, preservando proporcao e menu. */
+@media (max-width:620px){.topo .marca__logo{width:170px}}
+@media (max-width:620px){.topo__barra{height:78px}.menu{inset-block-start:86px}}
+@media (max-width:620px){.topo .marca__logo{width:104px;height:71px;object-fit:cover;object-position:center}.topo .marca{flex-shrink:0}}
+
+
+/* Selo horizontal: proporcao integral sem corte no cabecalho mobile. */
+@media(max-width:620px){.topo .marca__logo{width:170px;height:71px;object-fit:contain;object-position:left center}}
+
+/* Emblema vertical alinhado à esquerda, sem distorção. */
+@media(max-width:620px){.topo .marca__logo{width:104px;height:71px;object-fit:cover;object-position:center}}
+
+@media(min-width:621px){#contato .wrap{grid-template-columns:1fr}}
+
+.topo__instagram{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;color:#fff;flex-shrink:0}.topo__instagram svg{width:24px;height:24px}.topo__instagram:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:6px}
+@media(max-width:620px){.topo .marca__logo{width:78px;height:71px;object-fit:cover;object-position:center}.topo__instagram{margin-left:auto;margin-right:12px}.topo__abrir{margin-left:0}}
+
+/* Logo desktop ampliada, mantendo o ajuste mobile independente. */
+@media(min-width:621px){.topo__barra{height:94px}.topo .marca__logo{width:205px}}
+
+/* Marca horizontal preservada integralmente em ambos os tamanhos. */
+@media(min-width:621px){.topo .marca__logo{width:205px}}
+@media(max-width:620px){.topo .marca__logo{width:170px;height:71px;object-fit:contain;object-position:left center}}
+
+/* Instagram junto ao menu no cabeçalho mobile. */
+@media(max-width:620px){.topo__barra{gap:8px}.topo__instagram{margin-left:auto;margin-right:0}}
+
+@media(max-width:620px){.topo .marca__logo{width:78px;height:71px;object-fit:cover;object-position:center}}
+
+/* Marca Grandchamp integral e alinhada à esquerda. */
+@media(max-width:620px){.topo .marca__logo{width:150px;height:71px;object-fit:cover;object-position:center}}
+@media(min-width:621px){#contato .wrap{grid-template-columns:1fr 1fr}}

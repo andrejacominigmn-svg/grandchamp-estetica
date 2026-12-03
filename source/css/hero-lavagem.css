@@ -1,0 +1,254 @@
+/* Palco cinematográfico do Hero:
+   1. Primeira abertura: varredura óptica vermelha ininterrupta sincronizada com o H1 na mesma altura Y.
+   2. Pós-abertura: inspeção interativa Antes/Depois com física hidráulica amortecida. */
+
+.hero .titulo-xl {
+  font-size: clamp(44px, 5vw, 74px);
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -.042em;
+}
+.hero .titulo-xl span {
+  display: block;
+  margin-top: .06em;
+  color: var(--texto);
+  font-size: 1em;
+  font-weight: 600;
+  letter-spacing: inherit;
+}
+.hero .titulo-xl .hero__titulo-linha { white-space: nowrap; color: var(--texto); }
+.hero .titulo-xl .hero__titulo-linha:first-child { margin-top: 0; font-weight: 500; }
+.hero .titulo-xl em {
+  font-family: var(--fonte-editorial);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1.06em;
+  letter-spacing: -.015em;
+  color: inherit;
+}
+
+/* Sincronia exata de altura Y: o H1 acende em vermelho carmim conforme o feixe desce na mesma linha */
+.hero .titulo-xl .hero__titulo-linha.linha--lavando {
+  color: var(--acento-vivo);
+  text-shadow: 0 0 36px rgba(var(--acento-rgb), .42);
+}
+.hero .titulo-xl.titulo--lavado .hero__titulo-linha {
+  color: var(--texto);
+  text-shadow: none;
+}
+.hero .titulo-xl.titulo--lavado em {
+  color: var(--acento-vivo);
+  text-shadow: 0 0 38px rgba(var(--acento-rgb), .36);
+}
+
+.hero__texto .rotulo {
+  color: var(--texto);
+  transition: color .5s cubic-bezier(.22, 1, .36, 1), text-shadow .5s ease;
+}
+.hero__texto .rotulo.rotulo--lavando {
+  color: var(--acento-vivo);
+  text-shadow: 0 0 26px rgba(var(--acento-rgb), .38);
+}
+.hero__texto .rotulo.rotulo--lavado {
+  color: var(--texto);
+  text-shadow: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero .titulo-xl .hero__titulo-linha,
+  .hero .titulo-xl em {
+    transition: color .5s cubic-bezier(.22, 1, .36, 1), text-shadow .5s ease;
+  }
+}
+
+/* Evita que o card flutuante roube eventos de mouse sobre o carro */
+.hero__lavagem .hero__leitura { pointer-events: none; }
+.hero__lavagem .hero__nota { pointer-events: auto; }
+.hero__lavagem .hero__status-dica {
+  opacity: .75;
+  transition: opacity .4s ease, color .4s ease;
+}
+.hero__lavagem.lavagem-habilitada .hero__status-dica {
+  opacity: 1;
+  color: var(--texto-prata);
+}
+
+.hero__cena {
+  --lavagem-progresso: -4%;
+  --feixe-opacidade: 0;
+  position: relative;
+  aspect-ratio: 765 / 920;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #050608;
+  border: 1px solid rgba(255, 255, 255, .11);
+  border-top-color: rgba(255, 255, 255, .22);
+  box-shadow:
+    0 40px 100px -30px rgba(0, 0, 0, .95),
+    0 0 75px -25px rgba(var(--acento-rgb), .18);
+  cursor: default;
+}
+.hero__lavagem.lavagem-habilitada .hero__cena {
+  cursor: ns-resize;
+}
+
+/* Vinheta cinematográfica fundindo o estúdio escuro à página */
+.hero__cena::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  box-shadow: inset 0 0 48px rgba(7, 8, 11, .68);
+  background: linear-gradient(180deg, rgba(7, 8, 11, .2) 0%, transparent 20%, transparent 76%, rgba(7, 8, 11, .78) 100%);
+}
+
+.hero__lavagem .hero__cena img {
+  position: absolute; inset: 0; display: block; width: 100%; height: 100%;
+  aspect-ratio: auto; object-fit: cover; object-position: 50% 0%;
+  border-radius: 0; animation: none; transform: none; clip-path: none;
+  user-select: none; -webkit-user-drag: none;
+}
+.hero__lavagem .hero__cena .hero__antes { filter: contrast(1.04) saturate(.88); }
+.hero__lavagem .hero__cena .hero__depois {
+  clip-path: inset(0 0 100%);
+  filter: contrast(1.06) saturate(1.05);
+}
+
+/* Estado ativo da máscara (varredura inicial ou inspeção manual no cursor) */
+.lavagem-ativa .hero__cena .hero__depois {
+  clip-path: none;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 calc(var(--lavagem-progresso) - 2.2%),
+    transparent calc(var(--lavagem-progresso) + 2.2%)
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    #000 calc(var(--lavagem-progresso) - 2.2%),
+    transparent calc(var(--lavagem-progresso) + 2.2%)
+  );
+}
+
+/* Estado repousado após concluir a lavagem (100% limpo, sem máscara intermediária) */
+.lavagem-concluida:not(.lavagem-ativa) .hero__cena .hero__depois {
+  -webkit-mask-image: none;
+  mask-image: none;
+  clip-path: inset(0);
+}
+
+/* Feixe óptico vermelho carmim volumétrico */
+.hero__lavagem .hero__varredura {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: var(--lavagem-progresso);
+  height: 2.5px;
+  z-index: 3;
+  opacity: var(--feixe-opacidade, 0);
+  pointer-events: none;
+  transform: translateY(-50%);
+  will-change: top, opacity;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(var(--acento-rgb), .55) 10%,
+    var(--acento-vivo) 30%,
+    #ffe8ea 50%,
+    var(--acento-vivo) 70%,
+    rgba(var(--acento-rgb), .55) 90%,
+    transparent 100%
+  );
+  box-shadow:
+    0 0 12px 2px rgba(var(--acento-rgb), .95),
+    0 0 30px 7px rgba(var(--acento-rgb), .65),
+    0 0 64px 14px rgba(var(--acento-rgb), .28);
+}
+/* Cortina de luz carmim refletida sobre o verniz recém-limpo acima do feixe */
+.hero__lavagem .hero__varredura::before {
+  position: absolute; inset: auto 0 2px; height: 78px; content: '';
+  background: linear-gradient(0deg, rgba(var(--acento-rgb), .28), rgba(var(--acento-rgb), .07) 48%, transparent);
+}
+/* Halo inferior projetado sobre a pintura antes de limpar */
+.hero__lavagem .hero__varredura::after {
+  position: absolute; inset: 2px 0 auto; height: 24px; content: '';
+  background: linear-gradient(180deg, rgba(var(--acento-rgb), .2), transparent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .js .hero__cena {
+    animation: acender-estudio 1.15s cubic-bezier(.22, 1, .36, 1) both;
+  }
+  @keyframes acender-estudio {
+    from { opacity: .2; transform: scale(1.022); filter: brightness(.45); }
+    to { opacity: 1; transform: scale(1); filter: brightness(1); }
+  }
+}
+
+.hero__controle { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__lavagem .hero__cena .hero__depois { clip-path: none; }
+  .hero__lavagem .hero__varredura, .hero__controle { display: none; }
+}
+
+@media (max-width: 960px) and (min-width: 621px) {
+  .hero__lavagem { max-width: 500px; }
+}
+
+@media (max-width: 620px) {
+  .hero .titulo-xl { font-size: clamp(34px, 9.6vw, 48px); line-height: 1.04; letter-spacing: -.042em; }
+  .hero .titulo-xl span { font-size: 1em; animation: none; }
+  .hero__texto { padding-top: clamp(305px, 90vw, 470px); }
+  .hero__lavagem {
+    height: clamp(380px, 108vw, 560px);
+    padding: 0;
+    overflow: hidden;
+  }
+  .hero__cena,
+  .hero__lavagem.lavagem-habilitada .hero__cena {
+    height: 100%; aspect-ratio: auto; border-radius: 0; border: 0; box-shadow: none; cursor: default;
+  }
+  .hero__cena::after {
+    box-shadow: none;
+    background: linear-gradient(180deg, rgba(7, 8, 11, .45) 0%, transparent 26%, transparent 52%, #07080b 98%);
+  }
+  .hero__lavagem .hero__cena img { object-position: 50% 22%; }
+  .hero__lavagem .hero__leitura { inset: 76px var(--margem-mobile) auto auto; left: auto; bottom: auto; }
+  .hero__controle {
+    position: absolute;
+    right: var(--margem-mobile);
+    top: 52%;
+    z-index: 4;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, .26);
+    background: rgba(7, 8, 11, .82);
+    color: #ffffff;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    display: grid;
+    place-items: center;
+    font-size: 15px;
+    line-height: 1;
+    cursor: ns-resize;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-50%) scale(.88);
+    touch-action: none;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .55), 0 0 16px rgba(var(--acento-rgb), .3);
+    transition: opacity .35s ease, transform .35s ease, border-color .25s ease, background .25s ease;
+  }
+  .hero__lavagem.lavagem-habilitada .hero__controle {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(-50%) scale(1);
+  }
+  .hero__lavagem.lavagem-habilitada.lavagem-ativa .hero__controle {
+    top: clamp(132px, var(--lavagem-progresso), 72%);
+    border-color: var(--acento-vivo);
+    background: rgba(var(--acento-rgb), .28);
+    transition: opacity .35s ease, border-color .25s ease, background .25s ease;
+  }
+}

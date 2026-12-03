@@ -1,0 +1,181 @@
+{
+  "modo": "apresentacao",
+  "nome": "Grandchamp Estética Automotiva",
+  "cidade": "Lorena",
+  "uf": "SP",
+  "bairro": "Vila Nunes",
+  "endereco": "Rua Frederica Sacilotti, 135",
+  "cep": "12603-220",
+  "horarios": [
+    "Segunda a sábado, das 8h às 18h",
+    "Domingo, fechado"
+  ],
+  "whatsapp": "5512997551610",
+  "telefoneExibicao": "(12) 99755-1610",
+  "siteUrl": "",
+  "googleUrl": "https://www.google.com/maps/place/Est%C3%A9tica+automotiva+Grandchamp/data=!4m2!3m1!1s0x94ccc98c68e67cfd:0x2105db28fdb0bd06",
+  "mapaEmbed": "https://www.google.com/maps?q=Grandchamp+Rua+Frederica+Sacilotti+135+Lorena+SP&output=embed",
+  "instagram": "https://www.instagram.com/grandchamp_esthetics/",
+  "facebook": "",
+  "notaGoogle": null,
+  "logo": "assets-cliente/logo-grandchamp-transparente.png",
+  "paleta": {
+    "acento": "#E60018",
+    "secundaria": "#D9D9DC",
+    "fundo": "#08090C",
+    "pontual": "#E60018"
+  },
+  "hero": {
+    "linha1": "Seu carro merece",
+    "linha2Antes": "cuidado de ",
+    "destaque": "verdade",
+    "descricao": "Polimento, vitrificação e limpeza detalhada para cuidar do seu carro em Lorena.",
+    "complemento": " Conheça os serviços da Grandchamp e converse com a equipe para escolher o cuidado para seu veículo.",
+    "cta": "Pedir orçamento",
+    "estatisticaFinal": {
+      "rotulo": "Atendimento",
+      "valor": "WhatsApp"
+    }
+  },
+  "rodapeFrase": "Cuidado e brilho para seu carro em Lorena",
+  "servicos": [
+    {
+      "nome": "Polimento",
+      "categoria": "Acabamento",
+      "descricao": "Cuidado com o brilho e o acabamento da pintura. A equipe avalia as condições do veículo para indicar as etapas do serviço."
+    },
+    {
+      "nome": "Vitrificação",
+      "categoria": "Proteção",
+      "descricao": "Proteção para a pintura conforme avaliação da superfície. Consulte a preparação indicada e os cuidados de conservação."
+    },
+    {
+      "nome": "Higienização",
+      "categoria": "Interior",
+      "descricao": "Limpeza cuidadosa do interior conforme os materiais e as necessidades do veículo. Consulte as superfícies incluídas."
+    },
+    {
+      "nome": "Cristalização de vidros",
+      "categoria": "Vidros",
+      "descricao": "Tratamento dos vidros para o cuidado da superfície. Consulte as etapas, a aplicação e as orientações após o serviço."
+    },
+    {
+      "nome": "Lavagem detalhada",
+      "categoria": "Limpeza",
+      "descricao": "Limpeza com atenção aos detalhes do veículo. Converse com a equipe sobre o escopo do atendimento."
+    },
+    {
+      "nome": "Restauração de faróis",
+      "categoria": "Acabamento",
+      "descricao": "Avaliação e cuidado com os faróis para recuperar seu aspecto conforme o estado das lentes."
+    }
+  ],
+  "etapas": [
+    {
+      "titulo": "Conte o que precisa",
+      "texto": "Informe o modelo do carro e o cuidado desejado, da lavagem detalhada à proteção da pintura."
+    },
+    {
+      "titulo": "Defina o cuidado",
+      "texto": "Converse com a equipe sobre as condições do veículo, as etapas indicadas e o orçamento."
+    },
+    {
+      "titulo": "Combine o horário",
+      "texto": "Consulte a disponibilidade e combine seu atendimento com a Grandchamp, em Lorena."
+    },
+    {
+      "titulo": "Valorize cada detalhe",
+      "texto": "Na entrega, tire suas dúvidas sobre a conservação e os cuidados com o serviço realizado."
+    }
+  ],
+  "pacotes": [
+    {
+      "nome": "Lavagem detalhada",
+      "nomeCurto": "Lavagem detalhada",
+      "categoria": "Limpeza",
+      "resumo": "Consulte as etapas, a disponibilidade e o orçamento com a equipe.",
+      "preco": null,
+      "selo": "",
+      "herda": null,
+      "inclui": [
+        "Lavagem detalhada"
+      ]
+    },
+    {
+      "nome": "Polimento",
+      "nomeCurto": "Polimento",
+      "categoria": "Acabamento",
+      "resumo": "Consulte as etapas, a disponibilidade e o orçamento com a equipe.",
+      "preco": null,
+      "selo": "",
+      "herda": null,
+      "inclui": [
+        "Polimento"
+      ]
+    },
+    {
+      "nome": "Vitrificação",
+      "nomeCurto": "Vitrificação",
+      "categoria": "Proteção",
+      "resumo": "Consulte as etapas, a disponibilidade e o orçamento com a equipe.",
+      "preco": null,
+      "selo": "",
+      "herda": null,
+      "inclui": [
+        "Vitrificação"
+      ]
+    }
+  ],
+  "avaliacoes": [],
+  "faq": [
+    {
+      "pergunta": "Quais serviços a Grandchamp oferece?",
+      "resposta": "Polimento, vitrificação, higienização, cristalização de vidros, lavagem detalhada e restauração de faróis."
+    },
+    {
+      "pergunta": "Como solicitar um orçamento?",
+      "resposta": "Envie pelo WhatsApp o modelo do veículo e o serviço desejado. A equipe orientará sobre avaliação, etapas e valores."
+    },
+    {
+      "pergunta": "Como escolher entre polimento e vitrificação?",
+      "resposta": "Converse com a equipe sobre as condições da pintura e o resultado desejado. A avaliação ajuda a definir os cuidados indicados."
+    },
+    {
+      "pergunta": "Como agendar o atendimento?",
+      "resposta": "Fale pelo WhatsApp para consultar a disponibilidade e combinar seu horário."
+    },
+    {
+      "pergunta": "Qual é o horário de funcionamento?",
+      "resposta": "De segunda a sábado, das 8h às 18h. Domingo fechado. Consulte a disponibilidade de agendamento pelo WhatsApp."
+    },
+    {
+      "pergunta": "Onde fica a Grandchamp?",
+      "resposta": "Na Rua Frederica Sacilotti, 135, Vila Nunes, Lorena–SP, CEP 12603-220."
+    }
+  ],
+  "fontes": [
+    {
+      "origem": "Briefing e logo fornecidos pelo usuário",
+      "recebidoEm": "2026-12-03",
+      "dados": "Seis serviços, Instagram, vermelho da logo e telefone confirmado como WhatsApp. Não exibir avaliações."
+    },
+    {
+      "url": "https://www.google.com/search?q=grandchamplorena",
+      "consultadoEm": "2026-12-03",
+      "dados": "Perfil Estética automotiva Grandchamp: telefone (12) 99755-1610; Rua Frederica Sacilotti 135 Vila Nunes Lorena-SP 12603-220; segunda a sábado 08:00–18:00, domingo fechado."
+    },
+    {
+      "url": "https://www.solutudo.com.br/empresas/sp/lorena/lava-rapido-estetica-automotiva/matheus-grandchamp-freitas-43841187",
+      "consultadoEm": "2026-12-03",
+      "dados": "Confirmação da grafia da rua e do telefone comercial."
+    }
+  ],
+  "confirmado": {
+    "contato": true,
+    "servicos": true,
+    "pacotes": false,
+    "horarios": true,
+    "imagens": false
+  },
+  "email": ""
+}

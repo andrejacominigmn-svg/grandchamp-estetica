@@ -1,0 +1,13 @@
+{
+  "name": "template-estetica-automotiva",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "preview": "node scripts/preview.mjs",
+    "check": "node scripts/check.mjs"
+  },
+  "engines": { "node": ">=20" },
+  "dependencies": { "linkedom": "0.18.12", "sharp": "0.34.5" }
+}
